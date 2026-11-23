@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Көрінбейтін пластик — ауыз судағы микропластик</title>
+<meta name="description" content="Ауыз судағы микропластикті анықтау және азайтудың қарапайым тәсілдері. Ғылыми жоба: интерактивті модельдер, тәжірибе, калькулятор және викторина.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;800&family=PT+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --abyss:#04172e; --deep:#082f5c; --ocean:#0b63ce; --aqua:#2ec4e6; --foam:#eaf6ff; --mist:#d3e9fb;
+  --ink:#0c2340; --muted:#4a6585; --pink:#ff5c8a; --sun:#ffc857; --ok:#12a37a; --bad:#e5484d;
+  --font-d:'Montserrat','Segoe UI',Arial,sans-serif; --font-b:'PT Sans','Segoe UI',Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{font-family:var(--font-b);font-size:18px;line-height:1.6;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--font-d);line-height:1.15;letter-spacing:-.01em}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+section{padding:92px 0;position:relative}
+.dark{background:linear-gradient(180deg,var(--abyss),var(--deep));color:#eaf6ff}
+.light{background:var(--foam)}
+h2{font-size:clamp(28px,4.4vw,46px);font-weight:800;margin-bottom:14px;max-width:18ch}
+.lead{max-width:62ch;color:var(--muted);font-size:19px;margin-bottom:38px}
+.dark .lead{color:#a9cdee}
+
+/* nav */
+header{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .3s,box-shadow .3s}
+header.solid{background:rgba(4,23,46,.88);backdrop-filter:blur(10px);box-shadow:0 2px 20px rgba(0,0,0,.25)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{font-family:var(--font-d);font-weight:800;color:#fff;text-decoration:none;display:flex;gap:10px;align-items:center;font-size:16px}
+.brand i{width:22px;height:22px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:linear-gradient(135deg,var(--aqua),var(--ocean));display:block}
+.nav ul{display:flex;gap:4px;list-style:none}
+.nav a.l{color:#cfe6fa;text-decoration:none;font-size:15px;padding:8px 11px;border-radius:20px;transition:background .2s,color .2s}
+.nav a.l:hover{background:rgba(255,255,255,.12);color:#fff}
+.burger{display:none;background:none;border:0;color:#fff;font-size:28px;cursor:pointer}
+@media(max-width:900px){
+  .burger{display:block}
+  .nav ul{position:absolute;top:64px;left:0;right:0;background:rgba(4,23,46,.97);flex-direction:column;padding:10px 18px 18px;display:none}
+  .nav ul.open{display:flex}
+}
+
+/* hero */
+#hero{min-height:100vh;min-height:100svh;padding:0;display:flex;align-items:center;overflow:hidden;color:#fff;
+  background:radial-gradient(ellipse at 70% 20%,#0f5fb8 0%,transparent 55%),radial-gradient(ellipse at 10% 90%,#0a8fb8 0%,transparent 50%),linear-gradient(180deg,#061d3b,#082f5c)}
+#heroCanvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+.hero-in{position:relative;z-index:1;padding:110px 22px 80px}
+.tag{display:inline-block;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);padding:6px 16px;border-radius:30px;font-size:15px;margin-bottom:22px}
+#hero h1{font-size:clamp(46px,10.5vw,128px);font-weight:800;line-height:.95;letter-spacing:-.03em;text-shadow:0 6px 40px rgba(0,0,0,.35)}
+#hero h1 span{display:block}
+#hero h1 span+span{color:transparent;-webkit-text-stroke:2px #aee3ff}
+.sub{font-size:clamp(18px,2.2vw,24px);max-width:36ch;margin:26px 0 30px;color:#cfe6fa}
+.hint{display:inline-flex;gap:10px;align-items:center;color:#aee3ff;font-size:16px}
+.hint b{width:14px;height:14px;border-radius:50%;background:var(--pink);box-shadow:0 0 0 0 rgba(255,92,138,.7);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 14px rgba(255,92,138,0)}100%{box-shadow:0 0 0 0 rgba(255,92,138,0)}}
+.by{margin-top:36px;font-size:15px;color:#9cc4ea;max-width:60ch}
+
+/* project */
+.three{display:grid;grid-template-columns:1.1fr 1fr 1.4fr;gap:20px}
+.pcard{background:#fff;border-radius:26px 26px 26px 6px;padding:28px;box-shadow:0 10px 30px rgba(11,99,206,.12)}
+.pcard h3{font-size:22px;margin-bottom:10px;color:var(--ocean)}
+.pcard:nth-child(2){border-radius:6px 26px 26px 26px}
+.pcard ul{list-style:none}
+.pcard li{padding:6px 0 6px 30px;position:relative}
+.pcard li:before{content:"";position:absolute;left:0;top:12px;width:18px;height:18px;border-radius:5px;background:var(--ocean) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3.2 3.2L15 6.8' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat}
+@media(max-width:900px){.three{grid-template-columns:1fr}}
+
+/* size scale */
+.scale{background:var(--foam);border-radius:30px;padding:34px;margin-bottom:34px}
+.scale h3{font-size:24px;margin-bottom:6px}
+.track{position:relative;height:16px;border-radius:10px;margin:64px 0 60px;background:linear-gradient(90deg,var(--aqua) 0 92.5%,#b9c6d6 92.5%)}
+.mark{position:absolute;top:-44px;transform:translateX(-50%);text-align:center;font-size:13px;color:var(--muted);white-space:nowrap}
+.mark:after{content:"";display:block;width:2px;height:22px;background:var(--muted);margin:2px auto 0;opacity:.5}
+.mark.edge{color:var(--bad);font-weight:700}
+.mark.edge:after{background:var(--bad);opacity:1}
+.scale input[type=range]{position:absolute;left:-8px;top:-6px;width:calc(100% + 16px);height:28px;background:none;-webkit-appearance:none;appearance:none;cursor:pointer}
+.scale input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;border-radius:50%;background:#fff;border:6px solid var(--ocean);box-shadow:0 4px 14px rgba(0,0,0,.3)}
+.scale input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:#fff;border:6px solid var(--ocean)}
+.scale input[type=range]::-webkit-slider-runnable-track{background:none}
+.verdict{font-family:var(--font-d);font-weight:800;font-size:20px;min-height:30px}
+.verdict.yes{color:var(--ocean)}.verdict.no{color:var(--muted)}
+.src{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.flip{perspective:900px;height:230px;cursor:pointer;border:0;background:none;text-align:left;font:inherit}
+.flip>div{position:relative;width:100%;height:100%;transition:transform .6s;transform-style:preserve-3d}
+.flip.on>div{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;border-radius:24px;padding:24px;display:flex;flex-direction:column;justify-content:center}
+.face.f{background:linear-gradient(160deg,#fff,var(--mist));box-shadow:0 8px 24px rgba(11,99,206,.15)}
+.face.b{background:linear-gradient(160deg,var(--ocean),var(--deep));color:#fff;transform:rotateY(180deg);font-size:18px}
+.face .ic{font-size:54px;line-height:1;margin-bottom:12px}
+.face strong{font-family:var(--font-d);font-size:19px}
+.face small{color:var(--muted);margin-top:6px}
+@media(max-width:900px){.src{grid-template-columns:1fr}}
+
+/* aquarium */
+.aq-ctrl{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px;align-items:center}
+.btn{font-family:var(--font-d);font-weight:600;font-size:15px;border:2px solid transparent;border-radius:30px;padding:11px 22px;cursor:pointer;background:var(--ocean);color:#fff;transition:transform .15s,background .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.3);color:#fff}
+.btn.ghost.sel{background:var(--aqua);color:var(--abyss);border-color:var(--aqua)}
+.btn.pink{background:var(--pink)}
+.btn.dk{background:var(--deep)}
+.aq-box{position:relative;border-radius:30px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.15)}
+#aqCanvas{display:block;width:100%;background:linear-gradient(180deg,#4fd3f0 0%,#1b8fd0 55%,#0b5da8 100%)}
+.aq-stat{position:absolute;top:16px;left:16px;background:rgba(4,23,46,.7);backdrop-filter:blur(6px);color:#fff;border-radius:18px;padding:10px 18px;font-size:16px}
+.aq-stat b{font-family:var(--font-d);font-size:28px;display:block;line-height:1}
+.aq-msg{margin-top:16px;min-height:56px;color:#cfe6fa;font-size:19px}
+
+/* body tabs */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.tab{font-family:var(--font-d);font-weight:600;font-size:15px;padding:12px 24px;border-radius:30px;border:2px solid var(--ocean);background:transparent;color:var(--ocean);cursor:pointer}
+.tab[aria-selected=true]{background:var(--ocean);color:#fff}
+.tabpanel{background:#fff;border-radius:28px;padding:34px;display:grid;grid-template-columns:140px 1fr;gap:28px;align-items:center;box-shadow:0 10px 30px rgba(11,99,206,.12)}
+.tabpanel .big{font-size:96px;text-align:center}
+.tabpanel h3{font-size:24px;margin-bottom:8px}
+.note{margin-top:20px;background:#fff7dc;border-left:6px solid var(--sun);padding:16px 20px;border-radius:6px 18px 18px 6px;color:#5c4a00}
+@media(max-width:700px){.tabpanel{grid-template-columns:1fr}.tabpanel .big{font-size:64px}}
+
+/* lab */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:40px;counter-reset:s}
+.step{background:var(--foam);border-radius:22px;padding:22px 22px 22px 70px;position:relative;counter-increment:s;font-size:19px}
+.step:before{content:counter(s);position:absolute;left:18px;top:18px;width:38px;height:38px;border-radius:50%;background:var(--ocean);color:#fff;display:grid;place-items:center;font-family:var(--font-d);font-weight:800}
+@media(max-width:900px){.steps{grid-template-columns:1fr}}
+.lab{display:grid;grid-template-columns:1.1fr 1fr;gap:30px;align-items:start}
+@media(max-width:900px){.lab{grid-template-columns:1fr}}
+.scope{background:var(--abyss);border-radius:30px;padding:18px;color:#cfe6fa}
+#scopeCanvas{width:100%;border-radius:22px;display:block;cursor:none;touch-action:none;background:#0b1f3a}
+.scope .tabs{margin:14px 0 6px}
+.scope .tab{border-color:var(--aqua);color:var(--aqua);padding:9px 16px;font-size:14px}
+.scope .tab[aria-selected=true]{background:var(--aqua);color:var(--abyss)}
+.scope p{font-size:16px}
+.chart{background:var(--foam);border-radius:30px;padding:26px}
+.chart h3{font-size:20px;margin-bottom:18px}
+.bars{display:flex;align-items:flex-end;gap:18px;height:240px;border-bottom:3px solid var(--ink);padding:0 8px}
+.bar{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%}
+.bar i{display:block;width:100%;max-width:90px;border-radius:14px 14px 0 0;height:0;transition:height 1.2s cubic-bezier(.2,.8,.2,1);background:linear-gradient(180deg,var(--aqua),var(--ocean))}
+.bar:nth-child(1) i{background:linear-gradient(180deg,#ff8fb0,var(--pink))}
+.bar:nth-child(3) i{background:linear-gradient(180deg,#6fe3b8,var(--ok))}
+.bar b{font-family:var(--font-d);margin-bottom:6px}
+.labels{display:flex;gap:18px;padding:8px 8px 0}
+.labels span{flex:1;text-align:center;font-size:15px}
+.demo{display:inline-block;background:var(--sun);color:#3d2f00;border-radius:20px;padding:4px 12px;font-size:14px;margin-bottom:12px}
+.result{margin-top:26px;background:#fff;border-radius:24px;padding:24px 28px;border:2px solid var(--mist)}
+.result h3{font-size:22px;color:var(--ocean);margin-bottom:6px}
+
+/* gallery */
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px;margin-top:26px}
+.gal figure{border-radius:22px;overflow:hidden;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);cursor:zoom-in;margin:0}
+.gal figure:nth-child(3n+2){border-radius:22px 22px 22px 4px}
+.gal img{width:100%;height:210px;object-fit:cover;display:block}
+.gal figcaption{padding:12px 16px;font-size:15px;color:#cfe6fa}
+.gal figure.empty{cursor:default}
+.gal figure.empty img{display:none}
+.gal figure.empty:before{content:"Фото орны";display:grid;place-items:center;height:210px;color:#7fb2e3;border-bottom:1px dashed rgba(255,255,255,.3);font-size:15px}
+.vid{margin-top:30px;border-radius:26px;overflow:hidden;background:#000;max-width:860px}
+.vid video{display:block;width:100%}
+.vid.empty video{display:none}
+.vid.empty:before{content:"Бейне орны: video/tajiribe.mp4";display:grid;place-items:center;height:240px;color:#7fb2e3;background:rgba(255,255,255,.06);border:1px dashed rgba(255,255,255,.3);border-radius:26px}
+#lightbox{position:fixed;inset:0;background:rgba(2,10,22,.92);z-index:100;display:none;place-items:center;padding:20px;cursor:zoom-out}
+#lightbox.on{display:grid}
+#lightbox img{max-width:100%;max-height:92vh;border-radius:14px}
+
+/* calc */
+.calc{display:grid;grid-template-columns:1fr 1.2fr;gap:34px;align-items:start}
+@media(max-width:900px){.calc{grid-template-columns:1fr}}
+.panel{background:#fff;border-radius:30px;padding:30px;box-shadow:0 10px 30px rgba(11,99,206,.12)}
+.panel label{font-family:var(--font-d);font-weight:600;display:block;margin-bottom:10px}
+.panel input[type=range]{width:100%;accent-color:var(--ocean);height:30px}
+.num{font-family:var(--font-d);font-weight:800;font-size:44px;color:var(--ocean);line-height:1}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:22px 0}
+.nums div{background:var(--foam);border-radius:16px;padding:14px;text-align:center;font-size:14px}
+.nums b{display:block;font-family:var(--font-d);font-size:26px;color:var(--ink)}
+.save{background:linear-gradient(135deg,var(--ok),#0b7a8a);color:#fff;border-radius:20px;padding:18px 22px}
+.pile{display:flex;flex-wrap:wrap;gap:3px;margin-top:6px}
+.pile i{width:9px;height:18px;border-radius:3px 3px 2px 2px;background:var(--aqua);opacity:.85;display:block;position:relative}
+.pile i:before{content:"";position:absolute;top:-4px;left:2px;width:5px;height:4px;background:var(--ocean);border-radius:2px 2px 0 0}
+.pile small{flex-basis:100%;margin-top:6px;color:var(--muted)}
+.school{margin-top:22px;padding-top:18px;border-top:2px dashed var(--mist)}
+
+/* quiz */
+.quiz{max-width:760px;margin:0 auto;background:var(--foam);border-radius:34px;padding:34px}
+.qprog{height:8px;border-radius:6px;background:var(--mist);overflow:hidden;margin-bottom:22px}
+.qprog i{display:block;height:100%;width:0;background:var(--ocean);transition:width .4s}
+.q h3{font-size:24px;margin-bottom:18px}
+.opt{display:block;width:100%;text-align:left;font:inherit;font-size:18px;background:#fff;border:2px solid var(--mist);border-radius:16px;padding:14px 18px;margin-bottom:10px;cursor:pointer;transition:border-color .2s,transform .15s}
+.opt:hover:not(:disabled){border-color:var(--ocean);transform:translateX(4px)}
+.opt.ok{background:#dcf7ec;border-color:var(--ok)}
+.opt.bad{background:#fde5e6;border-color:var(--bad)}
+.opt:disabled{cursor:default}
+.expl{margin:10px 0 18px;padding:14px 18px;background:#fff;border-radius:14px;border-left:6px solid var(--ocean);display:none}
+.expl.on{display:block}
+.final{text-align:center}
+.final .num{font-size:72px}
+.final p{margin:10px 0 22px}
+
+/* tips */
+.tips{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+@media(max-width:900px){.tips{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.tips{grid-template-columns:1fr}}
+.tip{font:inherit;text-align:left;cursor:pointer;background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.2);color:#fff;border-radius:26px;padding:26px;transition:background .25s,border-color .25s,transform .2s;position:relative}
+.tip:hover{transform:translateY(-4px)}
+.tip .ic{font-size:50px;display:block;margin-bottom:10px}
+.tip strong{font-family:var(--font-d);font-size:18px;display:block}
+.tip em{font-style:normal;font-size:14px;color:#a9cdee;display:block;margin-top:8px}
+.tip.on{background:linear-gradient(135deg,var(--ok),#0b7a8a);border-color:#7bf0c8}
+.tip.on em{color:#fff}
+.pledge{margin-top:30px;display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.pledge .num{color:var(--sun)}
+.meter{flex:1;min-width:200px;height:14px;border-radius:10px;background:rgba(255,255,255,.15);overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--aqua),var(--sun));transition:width .5s}
+
+/* conclusion */
+#end{background:linear-gradient(180deg,var(--foam),#fff);text-align:center}
+#end h2{margin:0 auto 14px}
+#end .lead{margin:0 auto 34px}
+blockquote{font-family:var(--font-d);font-weight:800;font-size:clamp(22px,3.4vw,38px);line-height:1.25;max-width:24em;margin:0 auto;color:var(--deep)}
+footer{background:var(--abyss);color:#9cc4ea;padding:34px 0;font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header id="top">
+  <div class="wrap nav">
+    <a class="brand" href="#hero"><i></i> Көрінбейтін пластик</a>
+    <button class="burger" aria-label="Мәзір" id="burger">☰</button>
+    <ul id="menu">
+      <li><a class="l" href="#project">Жоба</a></li>
+      <li><a class="l" href="#what">Микропластик</a></li>
+      <li><a class="l" href="#fish">Аквариум</a></li>
+      <li><a class="l" href="#body">Ағза</a></li>
+      <li><a class="l" href="#lab">Тәжірибе</a></li>
+      <li><a class="l" href="#calc">Калькулятор</a></li>
+      <li><a class="l" href="#quiz">Викторина</a></li>
+      <li><a class="l" href="#tips">Ұсыныстар</a></li>
+    </ul>
+  </div>
+</header>
+
+<!-- HERO -->
+<section id="hero">
+  <canvas id="heroCanvas" aria-hidden="true"></canvas>
+  <div class="wrap hero-in">
+    <span class="tag">Ғылыми жоба</span>
+    <h1><span>Көрінбейтін</span><span>пластик</span></h1>
+    <p class="sub">Судағы микропластикті анықтау және азайтудың қарапайым тәсілдері</p>
+    <span class="hint"><b></b> Линзаны жылжыт — судағы көрінбейтін бөлшектер көрінеді</span>
+    <p class="by" id="byline"></p>
+  </div>
+</section>
+
+<!-- PROJECT -->
+<section id="project" class="light">
+  <div class="wrap">
+    <h2>Жоба паспорты</h2>
+    <p class="lead">Көзге көрінбейтін ұсақ пластик бөлшектері ауыз суға қалай түсетінін зерттеп, оны азайтудың жолдарын іздедік.</p>
+    <div class="three">
+      <div class="pcard"><h3>Мақсаты</h3><p>Судағы көзге көрінбейтін ұсақ пластик бөлшектері туралы ақпарат білу және оларды қарапайым сүзгі арқылы анықтап, бақылау.</p></div>
+      <div class="pcard"><h3>Болжам</h3><p>Пластикті аз қолданып, суды дұрыс сүзсек, судағы ұсақ бөлшектердің мөлшері азаяды.</p></div>
+      <div class="pcard"><h3>Міндеттері</h3>
+        <ul>
+          <li>Ақпарат жинау</li>
+          <li>Қайдан пайда болатынын анықтау</li>
+          <li>Су үлгілерін бақылау</li>
+          <li>Сүзгі арқылы бөлшектерді ұстап көру</li>
+          <li>Нәтижені салыстырып, қорытынды жасау</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT -->
+<section id="what">
+  <div class="wrap">
+    <h2>Микропластик дегеніміз не?</h2>
+    <p class="lead">Өлшемі 5 мм-ден кіші өте ұсақ пластик бөлшектері. Слайдерді жылжытып, әртүрлі заттардың өлшемімен салыстырып көр.</p>
+    <div class="scale">
+      <h3>Өлшем сызғышы</h3>
+      <p style="color:var(--muted)">Сызық бойынша өлшем жылдам өседі (логарифмдік шкала). Қызыл белгіден оңға қарай — микропластик емес.</p>
+      <div class="track" id="track">
+        <span class="mark" style="left:0%">бактерия<br>2 мкм</span>
+        <span class="mark" style="left:46%">шаш жуандығы<br>~70 мкм</span>
+        <span class="mark" style="left:67.5%">құм түйірі<br>~0,5 мм</span>
+        <span class="mark edge" style="left:92.5%">5 мм<br>шек</span>
+        <input type="range" id="sizeRange" min="0" max="4" step="0.01" value="2.7" aria-label="Бөлшектің өлшемі">
+      </div>
+      <p class="verdict" id="verdict" aria-live="polite"></p>
+    </div>
+
+    <h2 style="font-size:clamp(24px,3.4vw,34px);max-width:none">Қайдан пайда болады?</h2>
+    <p class="lead" style="margin-bottom:22px">Карточканы бас — артқы жағында түсіндірме бар.</p>
+    <div class="src">
+      <button class="flip" aria-label="Үлкен пластик ұсақталады"><div>
+        <span class="face f"><span class="ic">🍾</span><strong>Үлкен пластик күн мен судың әсерінен ұсақталады</strong><small>Басып көр</small></span>
+        <span class="face b">Бөтелке, пакет, ыдыс табиғатта жоғалып кетпейді. Күн сәулесі, жел және толқын оларды ұсақ бөлшектерге бөледі.</span>
+      </div></button>
+      <button class="flip" aria-label="Синтетикалық киім"><div>
+        <span class="face f"><span class="ic">🧥</span><strong>Синтетикалық киімнен ұсақ талшықтар бөлінеді</strong><small>Басып көр</small></span>
+        <span class="face b">Полиэстер, нейлон сияқты матадан жасалған киім жуылғанда ұсақ талшықтар суға түседі. Сүзгіден толық ұсталмауы мүмкін.</span>
+      </div></button>
+      <button class="flip" aria-label="Қоқыс суға түседі"><div>
+        <span class="face f"><span class="ic">🗑️</span><strong>Қоқыс суға түседі</strong><small>Басып көр</small></span>
+        <span class="face b">Далаға, өзен жағасына тасталған қоқыс жаңбыр мен жел арқылы су көздеріне жетеді.</span>
+      </div></button>
+    </div>
+  </div>
+</section>
+
+<!-- AQUARIUM -->
+<section id="fish" class="dark">
+  <div class="wrap">
+    <h2>Балыққа пластик қалай әсер етеді?</h2>
+    <p class="lead">Екі су үлгісін салыстыр. Пластик бар суда балық ұсақ бөлшектерді тағам деп қателесіп жұта бастайды. Балыққа тиме — тек бақыла.</p>
+    <div class="aq-ctrl" role="group" aria-label="Су үлгісі">
+      <button class="btn ghost sel" data-mode="clean">Таза су</button>
+      <button class="btn ghost" data-mode="plastic">Пластик бар су</button>
+      <button class="btn dk" id="filterBtn" style="margin-left:auto">Сүзгіден өткізу</button>
+      <button class="btn pink" id="aqReset">Қайта бастау</button>
+    </div>
+    <div class="aq-box">
+      <canvas id="aqCanvas" aria-label="Балық аквариумы: интерактивті модель"></canvas>
+      <div class="aq-stat"><b id="eaten">0</b>жұтылған бөлшек</div>
+    </div>
+    <p class="aq-msg" id="aqMsg">Таза суда балық еркін жүзеді.</p>
+  </div>
+</section>
+
+<!-- BODY -->
+<section id="body" class="light">
+  <div class="wrap">
+    <h2>Адам ағзасына қалай түсуі мүмкін?</h2>
+    <p class="lead">Үш жолды таңда.</p>
+    <div class="tabs" role="tablist" id="bodyTabs">
+      <button class="tab" role="tab" aria-selected="true" data-i="0">Су арқылы</button>
+      <button class="tab" role="tab" aria-selected="false" data-i="1">Тамақ арқылы</button>
+      <button class="tab" role="tab" aria-selected="false" data-i="2">Ауа арқылы</button>
+    </div>
+    <div class="tabpanel" id="bodyPanel" role="tabpanel">
+      <div class="big" id="bodyIc">💧</div>
+      <div><h3 id="bodyH"></h3><p id="bodyP"></p></div>
+    </div>
+    <p class="note"><strong>Денсаулыққа әсері қандай?</strong> Ғалымдар бұл сұрақты әлі зерттеп жатыр. Сондықтан ең сенімді жол — алдын алу: пластикті аз қолдану.</p>
+  </div>
+</section>
+
+<!-- LAB -->
+<section id="lab">
+  <div class="wrap">
+    <h2>Біздің тәжірибе</h2>
+    <p class="lead">Үш су үлгісін алып, сүзгі арқылы өткізіп, үлкейткішпен қарадық.</p>
+    <div class="steps">
+      <div class="step">Суды құйдым</div>
+      <div class="step">Сүзгіден өткіздім</div>
+      <div class="step">Үлкейткішпен қарадым</div>
+    </div>
+
+    <div class="lab">
+      <div class="scope">
+        <canvas id="scopeCanvas" width="640" height="420" aria-label="Сүзгідегі бөлшектерді үлкейткішпен қарау"></canvas>
+        <div class="tabs" role="tablist" id="scopeTabs"></div>
+        <p id="scopeInfo">Тышқанды (немесе саусақты) сүзгі үстінде жүргіз — линза бөлшектерді үлкейтеді.</p>
+      </div>
+      <div>
+        <div class="chart">
+          <span class="demo" id="demoBadge" hidden>Үлгі деректер — өз нәтижеңмен ауыстыр</span>
+          <h3>Сүзгіде байқалған бөлшектер саны</h3>
+          <div class="bars" id="bars"></div>
+          <div class="labels" id="barLabels"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="result">
+      <h3>Нәтижесі</h3>
+      <p>Сүзгіде ұсақ бөлшектер байқалды. Бірақ олардың микропластик екенін зертханалық құралсыз дәлелдеу мүмкін емес. Сондықтан біз нәтижені «қарапайым бақылау» деп санаймыз.</p>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="media" class="dark">
+  <div class="wrap">
+    <h2>Фото және бейне</h2>
+    <p class="lead">Жұмыс барысынан кадрлар. Суретті бас — үлкейеді.</p>
+    <div class="gal" id="gallery"></div>
+    <div class="vid" id="vidBox"><video controls preload="metadata" poster="images/video-poster.jpg"><source src="video/tajiribe.mp4" type="video/mp4"></video></div>
+  </div>
+</section>
+
+<!-- CALCULATOR -->
+<section id="calc" class="light">
+  <div class="wrap">
+    <h2>Бөтелке калькуляторы</h2>
+    <p class="lead">Бір реттік бөтелкені қанша қолданатыныңды есептеп көр.</p>
+    <div class="calc">
+      <div class="panel">
+        <label for="perDay">Күніне неше бір реттік бөтелке қолданасың?</label>
+        <input type="range" id="perDay" min="0" max="10" value="2">
+        <p class="num" id="perDayV">2</p>
+        <div class="nums">
+          <div><b id="cWeek">14</b>аптасына</div>
+          <div><b id="cMonth">60</b>айына</div>
+          <div><b id="cYear">730</b>жылына</div>
+        </div>
+        <div class="save"><strong>Қайта қолданылатын бөтелкемен</strong><br><span id="cSave">730</span> бөтелкені үнемдейсің.</div>
+        <div class="school">
+          <label for="kids">Сынып: <span id="kidsV">20</span> оқушы, әрқайсысы күніне 1 бөтелке</label>
+          <input type="range" id="kids" min="5" max="35" value="20">
+          <p>5 оқу күнінде: <strong id="cKids">100</strong> бөтелке.</p>
+        </div>
+      </div>
+      <div class="panel">
+        <label>Бір жылдағы бөтелкелер (бір белгі — бір бөтелке)</label>
+        <div class="pile" id="pile"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- QUIZ -->
+<section id="quiz">
+  <div class="wrap">
+    <h2 style="margin-left:auto;margin-right:auto;text-align:center">Білімді тексер</h2>
+    <p class="lead" style="margin:0 auto 30px;text-align:center">Алты сұрақ. Әр жауаптан кейін түсіндірме көресің.</p>
+    <div class="quiz"><div class="qprog"><i id="qbar"></i></div><div id="qbox"></div></div>
+  </div>
+</section>
+
+<!-- TIPS -->
+<section id="tips" class="dark">
+  <div class="wrap">
+    <h2>Не істей аламыз?</h2>
+    <p class="lead">Ұнаған әдетті бас — «уәде бердім» деп белгіленеді.</p>
+    <div class="tips" id="tipGrid"></div>
+    <div class="pledge"><div><span class="num" id="pledgeN">0</span> <span>/ 6 уәде</span></div><div class="meter"><i id="pledgeBar"></i></div></div>
+    <p class="aq-msg" id="pledgeMsg"></p>
+  </div>
+</section>
+
+<!-- END -->
+<section id="end">
+  <div class="wrap">
+    <h2>Қорытынды</h2>
+    <p class="lead">Микропластик мәселесін шешудің бір жолы — пластикті күнделікті аз қолдану.</p>
+    <blockquote>«Суды қорға! — табиғатты қорға! Табиғатты қорғасаң — өз болашағымызды қорғаймыз!»</blockquote>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap"><span id="footL"></span><span> 2026</span></div>
+</footer>
+
+<div id="lightbox" role="dialog" aria-label="Сурет"><img alt=""></div>
+
+<script>
+/* =====  ОСЫНДА ӨЗ ДЕРЕКТЕРІҢДІ ЖАЗ  ===== */
+const CONFIG = {
+  school: '208 Мектеп Гимназия',
+  author: 'Оқушы: Ислам Аяжан Қайруллақызы',
+  grade: 'Сынып',
+  mentor: 'Жетекші: Атагелдиева Айгерім Кахарманқызы',
+  demo: true, // өз нәтижеңді жазған соң false қой
+  samples: [
+    { name: 'Кран суы',        count: 28 },
+    { name: 'Бөтелкедегі су',  count: 12 },
+    { name: 'Сүзгіден өткен су', count: 5 }
+  ],
+  photos: [
+    { src: 'images/infografika.jpg', cap: 'Жоба инфографикасы' },
+    { src: 'images/tajiribe-1.jpg',  cap: 'Суды құйып жатырмыз' },
+    { src: 'images/tajiribe-2.jpg',  cap: 'Сүзгіден өткізу' },
+    { src: 'images/tajiribe-3.jpg',  cap: 'Микроскоппен қарау' },
+    { src: 'images/tajiribe-4.jpg',  cap: 'Сүзгідегі бөлшектер' },
+    { src: 'images/komanda.jpg',     cap: 'Жоба авторлары' }
+  ]
+};
+/* ======================================== */
+
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* header + burger */
+$('#byline').textContent=`${CONFIG.author} · ${CONFIG.grade} · ${CONFIG.school} · ${CONFIG.mentor}`;
+$('#footL').textContent=`${CONFIG.author}, ${CONFIG.school}`;
+addEventListener('scroll',()=>$('header').classList.toggle('solid',scrollY>40),{passive:true});
+$('#burger').onclick=()=>$('#menu').classList.toggle('open');
+$$('#menu a').forEach(a=>a.onclick=()=>$('#menu').classList.remove('open'));
+
+/* visibility helper */
+function whenVisible(el,cb){const io=new IntersectionObserver(e=>cb(e[0].isIntersecting),{threshold:.05});io.observe(el);}
+
+/* ---------- HERO: magnifier reveals invisible particles ---------- */
+(function(){
+  const hero=$('#hero'),c=$('#heroCanvas'),ctx=c.getContext('2d');
+  let W,H,dpr,parts=[],tx=0,ty=0,lx=0,ly=0,active=false,idle,vis=true,t=0;
+  const cols=['255,92,138','255,255,255','46,196,230','255,200,87'];
+  function resize(){
+    dpr=Math.min(devicePixelRatio||1,2);W=hero.clientWidth;H=hero.clientHeight;
+    c.width=W*dpr;c.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
+    parts=Array.from({length:Math.round(W*H/4200)},()=>({x:Math.random()*W,y:Math.random()*H,r:1.6+Math.random()*3.4,a:Math.random()*6.28,
+      vx:(Math.random()-.5)*.18,vy:(Math.random()-.5)*.18,col:cols[Math.random()*cols.length|0],s:3+(Math.random()*3|0)}));
+    lx=tx=W*.6;ly=ty=H*.55;
+  }
+  function poly(x,y,r,a,s){ctx.beginPath();for(let i=0;i<s;i++){const g=a+i*6.283/s,rr=r*(i%2?.72:1);ctx.lineTo(x+Math.cos(g)*rr,y+Math.sin(g)*rr)}ctx.closePath()}
+  function frame(){
+    requestAnimationFrame(frame);if(!vis)return;t+=16;
+    const R=Math.min(130,W*.27),Z=2.4;
+    if(!active&&!reduce){tx=W*(.55+.28*Math.sin(t*.00045));ty=H*(.52+.2*Math.cos(t*.0007))}
+    lx+=(tx-lx)*.12;ly+=(ty-ly)*.12;
+    ctx.clearRect(0,0,W,H);
+    for(const p of parts){
+      if(!reduce){p.x+=p.vx;p.y+=p.vy;p.a+=.004;if(p.x<-10)p.x=W+10;if(p.x>W+10)p.x=-10;if(p.y<-10)p.y=H+10;if(p.y>H+10)p.y=-10}
+      ctx.fillStyle=`rgba(${p.col},.07)`;poly(p.x,p.y,p.r,p.a,p.s);ctx.fill();
+    }
+    // lens
+    ctx.save();ctx.beginPath();ctx.arc(lx,ly,R,0,6.283);ctx.clip();
+    const g=ctx.createRadialGradient(lx-R*.3,ly-R*.3,R*.1,lx,ly,R);g.addColorStop(0,'rgba(255,255,255,.18)');g.addColorStop(1,'rgba(10,120,200,.12)');
+    ctx.fillStyle=g;ctx.fillRect(lx-R,ly-R,R*2,R*2);
+    for(const p of parts){
+      const dx=p.x-lx,dy=p.y-ly;if(dx*dx+dy*dy>(R/Z)*(R/Z))continue;
+      ctx.fillStyle=`rgba(${p.col},.96)`;poly(lx+dx*Z,ly+dy*Z,p.r*Z,p.a,p.s);ctx.fill();
+    }
+    ctx.restore();
+    ctx.lineCap='round';ctx.strokeStyle='rgba(255,255,255,.92)';ctx.lineWidth=7;
+    ctx.beginPath();ctx.arc(lx,ly,R,0,6.283);ctx.stroke();
+    ctx.lineWidth=16;ctx.beginPath();ctx.moveTo(lx+R*.72,ly+R*.72);ctx.lineTo(lx+R*.72+80,ly+R*.72+80);ctx.stroke();
+  }
+  hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();tx=e.clientX-r.left;ty=e.clientY-r.top;active=true;clearTimeout(idle);idle=setTimeout(()=>active=false,3000)});
+  addEventListener('resize',resize);whenVisible(hero,v=>vis=v);resize();frame();
+})();
+
+/* ---------- SIZE SCALE ---------- */
+(function(){
+  const r=$('#sizeRange'),v=$('#verdict');
+  const items=[[2,'бактерия'],[70,'шаш жуандығы'],[500,'ұсақ құм түйірі'],[2000,'тұз кристалы'],[6000,'күріш дәні']];
+  function fmt(um){return um<1000?`${um<10?um.toFixed(1):Math.round(um)} мкм`:`${(um/1000).toFixed(um<10000?1:0).replace('.',',')} мм`}
+  function upd(){
+    const um=Math.pow(10,+r.value);
+    let near=items[0];for(const i of items)if(Math.abs(Math.log(i[0]/um))<Math.abs(Math.log(near[0]/um)))near=i;
+    const yes=um<=5000;
+    v.className='verdict '+(yes?'yes':'no');
+    v.textContent=`${fmt(um)} — ${yes?'микропластик өлшемі':'микропластиктен үлкен'}. Ең жақыны: ${near[1]}.`;
+  }
+  r.oninput=upd;upd();
+})();
+
+/* flip cards */
+$$('.flip').forEach(b=>b.onclick=()=>b.classList.toggle('on'));
+
+/* ---------- AQUARIUM ---------- */
+(function(){
+  const c=$('#aqCanvas'),ctx=c.getContext('2d'),msg=$('#aqMsg'),cnt=$('#eaten');
+  let W,H,dpr,mode='clean',filtering=false,parts=[],bub=[],eaten=0,vis=true,t=0;
+  const fish={x:120,y:120,vx:1,vy:0,dir:1,tx:200,ty:150,wait:0,mouth:0};
+  const cols=['#ff5c8a','#ffffff','#7fd6ff','#ffc857'];
+  function resize(){
+    dpr=Math.min(devicePixelRatio||1,2);W=c.clientWidth;H=Math.max(300,Math.round(W*.5));
+    c.style.height=H+'px';c.width=W*dpr;c.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
+  }
+  function text(){
+    if(mode==='clean'&&!filtering){msg.textContent='Таза суда балық еркін жүзеді.';return}
+    if(filtering){msg.textContent='Сүзгі бөлшектерді ұстап жатыр. Су тазарады.';return}
+    msg.textContent=eaten===0?'Суға пластик бөлшектері түсті. Балық оларды тағам деп ойлауы мүмкін.':
+      eaten<6?'Балық пластикті тағам деп қателесіп жұтып жатыр.':'Пластик балықтың ішінде жиналады. Ал балықты адам жеуі мүмкін.';
+  }
+  function setMode(m){
+    mode=m;filtering=false;$$('[data-mode]').forEach(b=>{b.classList.toggle('sel',b.dataset.mode===m)});text();
+  }
+  $$('[data-mode]').forEach(b=>b.onclick=()=>setMode(b.dataset.mode));
+  $('#filterBtn').onclick=()=>{if(parts.length){filtering=true;mode='clean';$$('[data-mode]').forEach(b=>b.classList.toggle('sel',b.dataset.mode==='clean'));text()}};
+  $('#aqReset').onclick=()=>{parts=[];eaten=0;cnt.textContent=0;setMode('clean')};
+  c.addEventListener('pointerdown',e=>{const r=c.getBoundingClientRect();fish.tx=e.clientX-r.left;fish.ty=e.clientY-r.top;fish.wait=90});
+
+  function drawFish(){
+    const f=fish;ctx.save();ctx.translate(f.x,f.y);ctx.scale(f.dir,1);
+    const wig=Math.sin(t*.012)*.25,s=1;
+    ctx.fillStyle='#ff9d2e';
+    ctx.save();ctx.translate(-34,0);ctx.rotate(wig);ctx.beginPath();ctx.moveTo(6,0);ctx.lineTo(-26,-20);ctx.quadraticCurveTo(-18,0,-26,20);ctx.closePath();ctx.fill();ctx.restore();
+    ctx.beginPath();ctx.ellipse(0,0,40,22,0,0,6.283);ctx.fillStyle='#ffa83a';ctx.fill();
+    ctx.beginPath();ctx.ellipse(6,6,28,12,0,0,6.283);ctx.fillStyle='#ffd08a';ctx.fill();
+    ctx.beginPath();ctx.moveTo(-6,-18);ctx.quadraticCurveTo(6,-40,20,-18);ctx.closePath();ctx.fillStyle='#ff8a1f';ctx.fill();
+    ctx.beginPath();ctx.arc(24,-5,5.5,0,6.283);ctx.fillStyle='#fff';ctx.fill();
+    ctx.beginPath();ctx.arc(25.5,-5,2.8,0,6.283);ctx.fillStyle='#111';ctx.fill();
+    if(f.mouth>0){ctx.beginPath();ctx.arc(38,4,5,0,6.283);ctx.fillStyle='#b8470a';ctx.fill();f.mouth--}
+    ctx.restore();
+  }
+  function frame(){
+    requestAnimationFrame(frame);if(!vis||!W)return;t+=16;
+    ctx.clearRect(0,0,W,H);
+    // light rays
+    for(let i=0;i<4;i++){ctx.fillStyle='rgba(255,255,255,.05)';ctx.beginPath();const x=W*(.15+i*.25)+Math.sin(t*.0004+i)*30;ctx.moveTo(x,0);ctx.lineTo(x+70,0);ctx.lineTo(x+20,H);ctx.lineTo(x-90,H);ctx.fill()}
+    // bubbles
+    if(Math.random()<.04&&bub.length<14)bub.push({x:Math.random()*W,y:H-20,r:2+Math.random()*4,v:.4+Math.random()*.6});
+    bub=bub.filter(b=>b.y>-10);
+    for(const b of bub){b.y-=b.v;b.x+=Math.sin(b.y*.05)*.3;ctx.strokeStyle='rgba(255,255,255,.55)';ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(b.x,b.y,b.r,0,6.283);ctx.stroke()}
+    // plants + floor
+    ctx.fillStyle='#d9c08a';ctx.fillRect(0,H-26,W,26);
+    for(let i=0;i<W/26;i++){ctx.fillStyle=['#b89f6c','#e8d3a0','#a98d5a'][i%3];ctx.beginPath();ctx.arc(i*26+10,H-18+(i%2)*6,7+(i%3)*2,0,6.283);ctx.fill()}
+    ctx.strokeStyle='#1f9a63';ctx.lineWidth=6;ctx.lineCap='round';
+    for(let i=0;i<9;i++){const x=W*(.05+i*.115);ctx.beginPath();ctx.moveTo(x,H-22);ctx.quadraticCurveTo(x+Math.sin(t*.002+i)*18,H-70,x+Math.sin(t*.002+i*2)*24,H-(90+(i%3)*30));ctx.stroke()}
+    // particles
+    if(mode==='plastic'&&!filtering&&parts.length<40&&Math.random()<.07)parts.push({x:Math.random()*W,y:-6,r:3+Math.random()*4,v:.3+Math.random()*.5,c:cols[Math.random()*4|0],ph:Math.random()*6,a:1});
+    if(filtering)for(const p of parts)p.a-=.012;
+    parts=parts.filter(p=>p.a>0);
+    if(filtering&&!parts.length){filtering=false;text()}
+    for(const p of parts){p.y=Math.min(H-40,p.y+p.v);p.x+=Math.sin(t*.003+p.ph)*.25;ctx.globalAlpha=Math.max(0,p.a);ctx.fillStyle=p.c;ctx.beginPath();ctx.rect(p.x-p.r,p.y-p.r,p.r*2,p.r*1.6);ctx.fill();ctx.globalAlpha=1}
+    // fish AI
+    let target=null,best=1e9;
+    for(const p of parts){const d=Math.hypot(p.x-fish.x,p.y-fish.y);if(d<best){best=d;target=p}}
+    if(target&&fish.wait<=0){fish.tx=target.x;fish.ty=target.y}
+    else if(fish.wait>0)fish.wait--;
+    else if(Math.hypot(fish.tx-fish.x,fish.ty-fish.y)<20||Math.random()<.004){fish.tx=60+Math.random()*(W-120);fish.ty=50+Math.random()*(H-130)}
+    const dx=fish.tx-fish.x,dy=fish.ty-fish.y,d=Math.hypot(dx,dy)||1,sp=target?2.1:1.1;
+    fish.vx+=(dx/d*sp-fish.vx)*.05;fish.vy+=(dy/d*sp-fish.vy)*.05;
+    fish.x+=fish.vx;fish.y+=fish.vy;if(Math.abs(fish.vx)>.2)fish.dir=fish.vx>0?1:-1;
+    fish.x=Math.max(40,Math.min(W-40,fish.x));fish.y=Math.max(30,Math.min(H-50,fish.y));
+    if(target&&best<26&&!filtering){parts.splice(parts.indexOf(target),1);eaten++;cnt.textContent=eaten;fish.mouth=10;text()}
+    drawFish();
+  }
+  addEventListener('resize',resize);whenVisible(c,v=>vis=v);resize();frame();
+})();
+
+/* ---------- BODY TABS ---------- */
+(function(){
+  const data=[
+    ['💧','Су арқылы','Ауыз су, бөтелкедегі су және су құбырындағы су арқылы ұсақ бөлшектер ағзаға түсуі мүмкін. Сондықтан суды сүзу және сапалы су таңдау маңызды.'],
+    ['🐟','Тамақ арқылы','Су мен топырақтағы пластик өсімдіктер мен балықтарға өтеді. Олар тамаққа айналғанда, бөлшектер адамға жетуі мүмкін.'],
+    ['🌬️','Ауа арқылы','Синтетикалық киімнен бөлінген ұсақ талшықтар шаңмен бірге ауада ұшады. Оларды тыныс алу арқылы жұтып қоюға болады.']
+  ];
+  const tabs=$$('#bodyTabs .tab');
+  function show(i){tabs.forEach((t,j)=>t.setAttribute('aria-selected',i===j));$('#bodyIc').textContent=data[i][0];$('#bodyH').textContent=data[i][1];$('#bodyP').textContent=data[i][2]}
+  tabs.forEach((t,i)=>t.onclick=()=>show(i));show(0);
+})();
+
+/* ---------- LAB: microscope + chart ---------- */
+(function(){
+  const c=$('#scopeCanvas'),ctx=c.getContext('2d'),W=c.width,H=c.height;
+  const base=document.createElement('canvas');base.width=W;base.height=H;const b=base.getContext('2d');
+  const tabsEl=$('#scopeTabs'),S=CONFIG.samples;let cur=0,mx=-999,my=-999,vis=true;
+  let seed=1;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+  const cx=W/2,cy=H/2,R=170;
+  function build(i){
+    seed=i*977+13;b.clearRect(0,0,W,H);
+    b.fillStyle='#0b1f3a';b.fillRect(0,0,W,H);
+    const g=b.createRadialGradient(cx,cy,10,cx,cy,R);g.addColorStop(0,'#f4fbff');g.addColorStop(1,'#cfe6f6');
+    b.beginPath();b.arc(cx,cy,R,0,6.283);b.fillStyle=g;b.fill();
+    b.lineWidth=6;b.strokeStyle='#8fb7d6';b.stroke();
+    // paper fibres
+    b.strokeStyle='rgba(120,150,180,.25)';b.lineWidth=1;
+    for(let k=0;k<160;k++){const a=rnd()*6.283,r=Math.sqrt(rnd())*(R-8),x=cx+Math.cos(a)*r,y=cy+Math.sin(a)*r;b.beginPath();b.moveTo(x,y);b.lineTo(x+(rnd()-.5)*10,y+(rnd()-.5)*10);b.stroke()}
+    const cols=['#e8497a','#2a7de1','#ffb300','#8e44ad'];
+    for(let k=0;k<S[i].count;k++){
+      const a=rnd()*6.283,r=Math.sqrt(rnd())*(R-14);
+      b.fillStyle=cols[rnd()*4|0];b.save();b.translate(cx+Math.cos(a)*r,cy+Math.sin(a)*r);b.rotate(rnd()*6);
+      b.fillRect(-1.6,-.8,3.2+rnd()*2,1.6+rnd());b.restore();
+    }
+  }
+  function draw(){
+    ctx.clearRect(0,0,W,H);ctx.drawImage(base,0,0);
+    if(mx>-900){
+      const LR=70,Z=3.4;
+      ctx.save();ctx.beginPath();ctx.arc(mx,my,LR,0,6.283);ctx.clip();
+      ctx.fillStyle='#0b1f3a';ctx.fillRect(mx-LR,my-LR,LR*2,LR*2);
+      ctx.drawImage(base,mx-LR/Z,my-LR/Z,LR*2/Z,LR*2/Z,mx-LR,my-LR,LR*2,LR*2);ctx.restore();
+      ctx.strokeStyle='#2ec4e6';ctx.lineWidth=5;ctx.beginPath();ctx.arc(mx,my,LR,0,6.283);ctx.stroke();
+    }
+  }
+  function loop(){requestAnimationFrame(loop);if(vis)draw()}
+  function pos(e){const r=c.getBoundingClientRect();mx=(e.clientX-r.left)*W/r.width;my=(e.clientY-r.top)*H/r.height}
+  c.addEventListener('pointermove',pos);c.addEventListener('pointerdown',pos);
+  c.addEventListener('pointerleave',()=>{mx=my=-999});
+  function select(i){cur=i;build(i);$$('.tab',tabsEl).forEach((t,j)=>t.setAttribute('aria-selected',i===j));
+    $('#scopeInfo').textContent=`${S[i].name}: сүзгіде ${S[i].count} ұсақ бөлшек байқалды. Линзамен қарап көр.`}
+  S.forEach((s,i)=>{const t=document.createElement('button');t.className='tab';t.role='tab';t.textContent=s.name;t.onclick=()=>select(i);tabsEl.appendChild(t)});
+  select(0);whenVisible(c,v=>vis=v);loop();
+
+  // chart
+  const bars=$('#bars'),labs=$('#barLabels'),max=Math.max(...S.map(s=>s.count));
+  S.forEach(s=>{
+    bars.insertAdjacentHTML('beforeend',`<div class="bar"><b>${s.count}</b><i data-h="${Math.round(s.count/max*88)}"></i></div>`);
+    labs.insertAdjacentHTML('beforeend',`<span>${s.name}</span>`);
+  });
+  $('#demoBadge').hidden=!CONFIG.demo;
+  whenVisible(bars,v=>{if(v)$$('i',bars).forEach(i=>i.style.height=i.dataset.h+'%')});
+})();
+
+/* ---------- GALLERY ---------- */
+(function(){
+  const g=$('#gallery'),lb=$('#lightbox');
+  CONFIG.photos.forEach(p=>{
+    const f=document.createElement('figure');
+    const im=new Image();im.src=p.src;im.alt=p.cap;im.loading='lazy';
+    im.onerror=()=>f.classList.add('empty');
+    f.append(im);const cap=document.createElement('figcaption');cap.textContent=p.cap;f.append(cap);
+    f.onclick=()=>{if(f.classList.contains('empty'))return;$('img',lb).src=p.src;lb.classList.add('on')};
+    g.append(f);
+  });
+  lb.onclick=()=>lb.classList.remove('on');
+  addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('on')});
+  const v=$('#vidBox video');v.addEventListener('error',()=>$('#vidBox').classList.add('empty'),true);
+  $('source',v).addEventListener('error',()=>$('#vidBox').classList.add('empty'));
+})();
+
+/* ---------- CALCULATOR ---------- */
+(function(){
+  const pd=$('#perDay'),kd=$('#kids');
+  function upd(){
+    const d=+pd.value;$('#perDayV').textContent=d;
+    $('#cWeek').textContent=d*7;$('#cMonth').textContent=d*30;$('#cYear').textContent=d*365;$('#cSave').textContent=d*365;
+    const n=d*365,show=Math.min(n,420),p=$('#pile');p.innerHTML='';
+    for(let i=0;i<show;i++)p.appendChild(document.createElement('i'));
+    if(n>show)p.insertAdjacentHTML('beforeend',`<small>…және тағы ${n-show} бөтелке</small>`);
+    if(!n)p.innerHTML='<small>Бір реттік бөтелке қолданбайсың. Керемет!</small>';
+    $('#kidsV').textContent=kd.value;$('#cKids').textContent=kd.value*5;
+  }
+  pd.oninput=kd.oninput=upd;upd();
+})();
+
+/* ---------- QUIZ ---------- */
+(function(){
+  const Q=[
+    ['Микропластик деп нені атайды?',['Өлшемі 5 мм-ден кіші пластик бөлшектерін','Тек үлкен пластик бөтелкелерді','Тек теңіздегі қоқысты'],0,'Дұрыс. Микропластик — өлшемі 5 мм-ден кіші өте ұсақ пластик бөлшектері.'],
+    ['20 оқушы күніне 1 бір реттік бөтелкеден алады. 5 оқу күнінде қанша бөтелке жиналады?',['25','100','20'],1,'Дұрыс. 20 × 5 = 100 бөтелке. Бір рет қолданылған бөтелке қоқысқа айналады.'],
+    ['Қайсысы микропластиктің көзі бола алады?',['Синтетикалық киімді жуу','Таза шыны стақан','Мақта орамал'],0,'Полиэстер, нейлон сияқты синтетикалық матадан жуу кезінде ұсақ талшықтар бөлінеді.'],
+    ['Пластик табиғатта қалай ыдырайды?',['Бір күнде толық жоғалады','Толық жоғалмай, ұсақ бөлшектерге бөлінеді','Суда ериді'],1,'Пластик ұсақ бөлшектерге бөлінеді, бірақ ұзақ уақыт табиғатта қала береді.'],
+    ['Үйде микропластикті азайтуға не көмектеседі?',['Суды сүзгіден өткізу','Суды ашық қалдыру','Көбірек бір реттік ыдыс алу'],0,'Сүзгі су құрамындағы ұсақ бөлшектердің бір бөлігін ұстауға көмектеседі.'],
+    ['Қайта қолданылатын бөтелкенің басты пайдасы қандай?',['Пластик қоқысты азайтады','Су тез қызады','Ешқандай пайдасы жоқ'],0,'Бір бөтелкені көп рет қолдансақ, қоқыс аз түседі.']
+  ];
+  let i=0,score=0;const box=$('#qbox'),bar=$('#qbar');
+  function show(){
+    bar.style.width=(i/Q.length*100)+'%';
+    if(i>=Q.length){
+      const m=score===Q.length?'Тамаша! Сен микропластик жөнінде маман болдың.':score>=4?'Жақсы нәтиже! Жоғарыдағы бөлімдерді қайта қарап шық.':'Жоғарыдағы бөлімдерді қайта оқып, тағы бір рет көр.';
+      box.innerHTML=`<div class="final"><p class="num">${score} / ${Q.length}</p><p>${m}</p><button class="btn" id="again">Қайта өту</button></div>`;
+      $('#again').onclick=()=>{i=0;score=0;show()};return;
+    }
+    const q=Q[i];
+    box.innerHTML=`<div class="q"><h3>${q[0]}</h3>${q[1].map((o,k)=>`<button class="opt" data-k="${k}">${o}</button>`).join('')}<div class="expl" id="expl">${q[3]}</div><button class="btn" id="next" style="display:none">${i===Q.length-1?'Нәтижені көру':'Келесі сұрақ'}</button></div>`;
+    $$('.opt',box).forEach(b=>b.onclick=()=>{
+      const k=+b.dataset.k;$$('.opt',box).forEach(o=>o.disabled=true);
+      $$('.opt',box)[q[2]].classList.add('ok');if(k===q[2])score++;else b.classList.add('bad');
+      $('#expl').classList.add('on');$('#next').style.display='inline-block';
+    });
+    $('#next',box).onclick=()=>{i++;show()};
+  }
+  show();
+})();
+
+/* ---------- TIPS / PLEDGE ---------- */
+(function(){
+  const T=[['♻️','Қайта қолданылатын су бөтелкесі','Бір реттік бөтелке орнына'],['🛍️','Мата сөмке','Пластик пакет орнына'],['🚯','Қоқысты табиғатқа тастамау','Қоқыс — урнаға'],
+    ['🔁','Пластикті сұрыптау','Қайта өңдеуге жібер'],['🚰','Суды сүзгілеу','Үйдегі су сүзгісі'],['👕','Синтетикалық киімді аз кию, жууды шектеу','Табиғи мата таңда']];
+  const g=$('#tipGrid');
+  T.forEach(t=>{const b=document.createElement('button');b.className='tip';b.innerHTML=`<span class="ic">${t[0]}</span><strong>${t[1]}</strong><em>${t[2]}</em>`;
+    b.onclick=()=>{b.classList.toggle('on');b.querySelector('em').textContent=b.classList.contains('on')?'Уәде бердім ✓':t[2];upd()};g.append(b)});
+  function upd(){
+    const n=$$('.tip.on',g).length;$('#pledgeN').textContent=n;$('#pledgeBar').style.width=(n/6*100)+'%';
+    $('#pledgeMsg').textContent=n===6?'Барлық уәде берілді. Су мен табиғат саған рахмет айтады!':n?'Жақсы бастама. Кішкентай әдеттер үлкен өзгеріс жасайды.':'';
+  }
+})();
+</script>
+</body>
+</html>
