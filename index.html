@@ -142,7 +142,6 @@ header.solid{background:rgba(4,23,46,.88);backdrop-filter:blur(10px);box-shadow:
 .bar b{font-family:var(--font-d);margin-bottom:6px}
 .labels{display:flex;gap:18px;padding:8px 8px 0}
 .labels span{flex:1;text-align:center;font-size:15px}
-.demo{display:inline-block;background:var(--sun);color:#3d2f00;border-radius:20px;padding:4px 12px;font-size:14px;margin-bottom:12px}
 .result{margin-top:26px;background:#fff;border-radius:24px;padding:24px 28px;border:2px solid var(--mist)}
 .result h3{font-size:22px;color:var(--ocean);margin-bottom:6px}
 
@@ -368,7 +367,6 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
       </div>
       <div>
         <div class="chart">
-          <span class="demo" id="demoBadge" hidden>Үлгі</span>
           <h3>Сүзгіде байқалған бөлшектер саны</h3>
           <div class="bars" id="bars"></div>
           <div class="labels" id="barLabels"></div>
@@ -453,18 +451,18 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 </section>
 
 <footer>
-  <div class="wrap"><span id="footL"></span><span> 2026</span></div>
+  <div class="wrap"><span id="footL"></span><span>2026</span></div>
 </footer>
 
 <div id="lightbox" role="dialog" aria-label="Сурет"><img alt=""></div>
 
 <script>
+/* =====  ОСЫНДА ӨЗ ДЕРЕКТЕРІҢДІ ЖАЗ  ===== */
 const CONFIG = {
   school: '208 Мектеп Гимназия',
   author: 'Оқушы: Ислам Аяжан Қайруллақызы',
   grade: 'Сынып',
   mentor: 'Жетекші: Атагелдиева Айгерім Кахарманқызы',
-  demo: true,
   samples: [
     { name: 'Кран суы',        count: 28 },
     { name: 'Бөтелкедегі су',  count: 12 },
@@ -675,17 +673,16 @@ $$('.flip').forEach(b=>b.onclick=()=>b.classList.toggle('on'));
   c.addEventListener('pointermove',pos);c.addEventListener('pointerdown',pos);
   c.addEventListener('pointerleave',()=>{mx=my=-999});
   function select(i){cur=i;build(i);$$('.tab',tabsEl).forEach((t,j)=>t.setAttribute('aria-selected',i===j));
-    $('#scopeInfo').textContent=`${S[i].name}: сүзгіде ${S[i].count} ұсақ бөлшек байқалды. Линзамен қарап көр.`}
+    $('#scopeInfo').textContent=`${S[i].name}: сүзгідегі бөлшектерді линзамен қарап көр.`}
   S.forEach((s,i)=>{const t=document.createElement('button');t.className='tab';t.role='tab';t.textContent=s.name;t.onclick=()=>select(i);tabsEl.appendChild(t)});
   select(0);whenVisible(c,v=>vis=v);loop();
 
   // chart
   const bars=$('#bars'),labs=$('#barLabels'),max=Math.max(...S.map(s=>s.count));
   S.forEach(s=>{
-    bars.insertAdjacentHTML('beforeend',`<div class="bar"><b>${s.count}</b><i data-h="${Math.round(s.count/max*88)}"></i></div>`);
+    bars.insertAdjacentHTML('beforeend',`<div class="bar"><i data-h="${Math.round(s.count/max*88)}"></i></div>`);
     labs.insertAdjacentHTML('beforeend',`<span>${s.name}</span>`);
   });
-  $('#demoBadge').hidden=!CONFIG.demo;
   whenVisible(bars,v=>{if(v)$$('i',bars).forEach(i=>i.style.height=i.dataset.h+'%')});
 })();
 
