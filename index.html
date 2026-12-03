@@ -91,6 +91,7 @@ header.solid{background:rgba(4,23,46,.88);backdrop-filter:blur(10px);box-shadow:
 .face.f{background:linear-gradient(160deg,#fff,var(--mist));box-shadow:0 8px 24px rgba(11,99,206,.15)}
 .face.b{background:linear-gradient(160deg,var(--ocean),var(--deep));color:#fff;transform:rotateY(180deg);font-size:18px}
 .face .ic{font-size:54px;line-height:1;margin-bottom:12px}
+.face .ic svg{display:block}
 .face strong{font-family:var(--font-d);font-size:19px}
 .face small{color:var(--muted);margin-top:6px}
 @media(max-width:900px){.src{grid-template-columns:1fr}}
@@ -142,7 +143,12 @@ header.solid{background:rgba(4,23,46,.88);backdrop-filter:blur(10px);box-shadow:
 .bar b{font-family:var(--font-d);margin-bottom:6px}
 .labels{display:flex;gap:18px;padding:8px 8px 0}
 .labels span{flex:1;text-align:center;font-size:15px}
-.result{margin-top:26px;background:#fff;border-radius:24px;padding:24px 28px;border:2px solid var(--mist)}
+.result{margin-top:26px;background:#fff;border-radius:24px;padding:24px 28px;border:2px solid var(--mist);display:grid;grid-template-columns:1fr auto;gap:28px;align-items:center}
+.qr{margin:0;text-align:center;max-width:190px}
+.qr img{display:block;width:150px;height:150px;margin:0 auto 8px;border:6px solid #fff;border-radius:12px;box-shadow:0 6px 20px rgba(11,99,206,.25);image-rendering:pixelated;background:#fff}
+.qr figcaption{font-size:14px;line-height:1.35;color:var(--muted)}
+.qr strong{display:block;font-family:var(--font-d);color:var(--ink);font-size:15px;margin-bottom:2px}
+@media(max-width:700px){.result{grid-template-columns:1fr;justify-items:center;text-align:center}}
 .result h3{font-size:22px;color:var(--ocean);margin-bottom:6px}
 
 /* gallery */
@@ -266,7 +272,6 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
           <li>Ақпарат жинау</li>
           <li>Қайдан пайда болатынын анықтау</li>
           <li>Су үлгілерін бақылау</li>
-          <li>Сүзгі арқылы бөлшектерді ұстап көру</li>
           <li>Нәтижені салыстырып, қорытынды жасау</li>
         </ul>
       </div>
@@ -292,11 +297,19 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
       <p class="verdict" id="verdict" aria-live="polite"></p>
     </div>
 
-    <h2 style="font-size:clamp(24px,3.4vw,34px);max-width:none">Қайдан пайда болады?</h2>
+    <h2 style="font-size:clamp(24px,3.4vw,34px);max-width:none">Адам ағзасына микропластик қалай түсуі мүмкін?</h2>
     <p class="lead" style="margin-bottom:22px">Карточканы бас — артқы жағында түсіндірме бар.</p>
     <div class="src">
       <button class="flip" aria-label="Үлкен пластик ұсақталады"><div>
-        <span class="face f"><span class="ic">🍾</span><strong>Үлкен пластик күн мен судың әсерінен ұсақталады</strong><small>Басып көр</small></span>
+        <span class="face f"><span class="ic"><svg viewBox="0 0 40 64" width="38" height="54" aria-hidden="true">
+          <defs><linearGradient id="pb" x1="0" x2="1"><stop offset="0" stop-color="#cfeeff"/><stop offset=".5" stop-color="#ffffff"/><stop offset="1" stop-color="#b9e2fa"/></linearGradient></defs>
+          <rect x="14" y="1.5" width="12" height="7" rx="2" fill="#0b63ce"/>
+          <path d="M15 8.5h10v5c0 3.5 8 6.5 8 12.5v30a5.5 5.5 0 0 1-5.5 5.5h-15A5.5 5.5 0 0 1 7 56V26c0-6 8-9 8-12.5z" fill="url(#pb)" stroke="#2a8fd8" stroke-width="1.6"/>
+          <path d="M8.2 40h23.6V56a4.3 4.3 0 0 1-4.3 4.3h-15A4.3 4.3 0 0 1 8.2 56z" fill="#7fd6ff" opacity=".75"/>
+          <rect x="7.8" y="28" width="24.4" height="10" fill="#0b63ce" opacity=".9"/>
+          <path d="M11 32.5h18M11 34.5h12" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>
+          <path d="M8 45c8 2 16 2 24 0M8 50c8 2 16 2 24 0" stroke="#2a8fd8" stroke-width="1.2" fill="none" opacity=".7"/>
+        </svg></span><strong>Үлкен пластик күн мен судың әсерінен ұсақталады</strong><small>Басып көр</small></span>
         <span class="face b">Бөтелке, пакет, ыдыс табиғатта жоғалып кетпейді. Күн сәулесі, жел және толқын оларды ұсақ бөлшектерге бөледі.</span>
       </div></button>
       <button class="flip" aria-label="Синтетикалық киім"><div>
@@ -334,7 +347,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 <section id="body" class="light">
   <div class="wrap">
     <h2>Адам ағзасына қалай түсуі мүмкін?</h2>
-    <p class="lead">Үш жолды таңда.</p>
+    <p class="lead">Түсу жолдары:</p>
     <div class="tabs" role="tablist" id="bodyTabs">
       <button class="tab" role="tab" aria-selected="true" data-i="0">Су арқылы</button>
       <button class="tab" role="tab" aria-selected="false" data-i="1">Тамақ арқылы</button>
@@ -375,8 +388,14 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
     </div>
 
     <div class="result">
-      <h3>Нәтижесі</h3>
-      <p>Сүзгіде ұсақ бөлшектер байқалды. Бірақ олардың микропластик екенін зертханалық құралсыз дәлелдеу мүмкін емес. Сондықтан біз нәтижені «қарапайым бақылау» деп санаймыз.</p>
+      <div>
+        <h3>Нәтижесі</h3>
+        <p>Сүзгіде ұсақ бөлшектер байқалды. Бірақ олардың микропластик екенін зертханалық құралсыз дәлелдеу мүмкін емес. Сондықтан біз нәтижені «қарапайым бақылау» деп санаймыз.</p>
+      </div>
+      <figure class="qr">
+        <img src="images/qr-natije.png" alt="QR-код: зертхана нәтижелерінің фотолары бар PDF" width="150" height="150">
+        <figcaption><strong>Зертхана нәтижелері</strong>Телефонмен сканерле — PDF ашылады.</figcaption>
+      </figure>
     </div>
   </div>
 </section>
