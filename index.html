@@ -166,10 +166,15 @@ header.solid{background:rgba(4,23,46,.88);backdrop-filter:blur(10px);box-shadow:
 .gal figure.empty{cursor:default}
 .gal figure.empty img{display:none}
 .gal figure.empty:before{content:"Фото орны";display:grid;place-items:center;height:210px;color:#7fb2e3;border-bottom:1px dashed rgba(255,255,255,.3);font-size:15px}
-.vid{margin-top:30px;border-radius:26px;overflow:hidden;background:#000;max-width:860px}
-.vid video{display:block;width:100%}
+.vidrow{display:grid;grid-template-columns:1fr auto;gap:48px;align-items:center;margin-top:56px}
+.vidtext h3{font-size:clamp(24px,3.2vw,34px);font-weight:800;margin-bottom:12px;color:#fff}
+.vidtext p{color:#a9cdee;font-size:19px;max-width:34ch}
+.vidtext .dur{display:inline-block;margin-top:18px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:30px;padding:6px 16px;font-size:15px;color:#cfe6fa}
+.vid{width:min(100%,340px);aspect-ratio:9/16;border-radius:30px;overflow:hidden;background:#000;box-shadow:0 24px 60px rgba(0,0,0,.5);border:6px solid rgba(255,255,255,.14)}
+.vid video{display:block;width:100%;height:100%;object-fit:contain;background:#000}
 .vid.empty video{display:none}
-.vid.empty:before{content:"Бейне орны: video/tajiribe.mp4";display:grid;place-items:center;height:240px;color:#7fb2e3;background:rgba(255,255,255,.06);border:1px dashed rgba(255,255,255,.3);border-radius:26px}
+.vid.empty:before{content:"Бейне орны: video/tajiribe.mp4";display:grid;place-items:center;height:100%;padding:20px;text-align:center;color:#7fb2e3;background:rgba(255,255,255,.06)}
+@media(max-width:800px){.vidrow{grid-template-columns:1fr;justify-items:center;text-align:center}.vidtext p{margin:0 auto}}
 #lightbox{position:fixed;inset:0;background:rgba(2,10,22,.92);z-index:100;display:none;place-items:center;padding:20px;cursor:zoom-out}
 #lightbox.on{display:grid}
 #lightbox img{max-width:100%;max-height:92vh;border-radius:14px}
@@ -427,7 +432,14 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
     <h2>Фото және бейне</h2>
     <p class="lead">Жұмыс барысынан кадрлар. Суретті бас — үлкейеді.</p>
     <div class="gal" id="gallery"></div>
-    <div class="vid" id="vidBox"><video controls preload="metadata" poster="images/video-poster.jpg"><source src="video/tajiribe.mp4" type="video/mp4"></video></div>
+    <div class="vidrow">
+      <div class="vidtext">
+        <h3>Тәжірибе бейнесі</h3>
+        <p>Зертханадағы жұмыс барысы: су үлгілерімен жүргізілген тәжірибе.</p>
+        <span class="dur">Ұзақтығы: 2 мин 41 сек</span>
+      </div>
+      <div class="vid" id="vidBox"><video controls playsinline preload="metadata" poster="images/video-poster.jpg"><source src="video/tajiribe.mp4" type="video/mp4"></video></div>
+    </div>
   </div>
 </section>
 
@@ -720,7 +732,7 @@ $$('.flip').forEach(b=>b.onclick=()=>b.classList.toggle('on'));
   // chart
   const bars=$('#bars'),labs=$('#barLabels'),max=Math.max(...S.map(s=>s.count));
   S.forEach(s=>{
-    bars.insertAdjacentHTML('beforeend',`<div class="bar"><i data-h="${Math.round(s.count/max*88)}"></i></div>`);
+    bars.insertAdjacentHTML('beforeend',`<div class="bar"><i data-h="${Math.round(s.count/max*68)}"></i></div>`);
     labs.insertAdjacentHTML('beforeend',`<span>${s.name}</span>`);
   });
   whenVisible(bars,v=>{if(v)$$('i',bars).forEach(i=>i.style.height=i.dataset.h+'%')});
