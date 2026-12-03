@@ -143,13 +143,19 @@ header.solid{background:rgba(4,23,46,.88);backdrop-filter:blur(10px);box-shadow:
 .bar b{font-family:var(--font-d);margin-bottom:6px}
 .labels{display:flex;gap:18px;padding:8px 8px 0}
 .labels span{flex:1;text-align:center;font-size:15px}
-.result{margin-top:26px;background:#fff;border-radius:24px;padding:24px 28px;border:2px solid var(--mist);display:grid;grid-template-columns:1fr auto;gap:28px;align-items:center}
-.qr{margin:0;text-align:center;max-width:190px}
-.qr img{display:block;width:150px;height:150px;margin:0 auto 8px;border:6px solid #fff;border-radius:12px;box-shadow:0 6px 20px rgba(11,99,206,.25);image-rendering:pixelated;background:#fff}
-.qr figcaption{font-size:14px;line-height:1.35;color:var(--muted)}
-.qr strong{display:block;font-family:var(--font-d);color:var(--ink);font-size:15px;margin-bottom:2px}
-@media(max-width:700px){.result{grid-template-columns:1fr;justify-items:center;text-align:center}}
+.result{margin-top:26px;background:#fff;border-radius:24px;padding:24px 28px;border:2px solid var(--mist)}
 .result h3{font-size:22px;color:var(--ocean);margin-bottom:6px}
+
+/* qr */
+.qrsec{display:grid;grid-template-columns:1.2fr 1fr;gap:44px;align-items:center}
+.qsteps{list-style:none;counter-reset:q;display:grid;gap:12px}
+.qsteps li{counter-increment:q;position:relative;padding:14px 18px 14px 62px;background:#fff;border-radius:18px;box-shadow:0 6px 18px rgba(11,99,206,.1)}
+.qsteps li:before{content:counter(q);position:absolute;left:14px;top:50%;transform:translateY(-50%);width:34px;height:34px;border-radius:50%;background:var(--ocean);color:#fff;display:grid;place-items:center;font-family:var(--font-d);font-weight:800}
+.qrbig{justify-self:center;border:0;cursor:zoom-in;background:#fff;border-radius:32px;padding:22px 22px 16px;box-shadow:0 18px 50px rgba(11,99,206,.28);font:inherit;color:var(--muted);text-align:center}
+.qrbig img{display:block;width:min(280px,72vw);height:auto;image-rendering:pixelated}
+.qrbig span{display:block;margin-top:10px;font-size:15px}
+@media(max-width:800px){.qrsec{grid-template-columns:1fr}}
+#lightbox.qrmode img{background:#fff;padding:18px;border-radius:20px;width:min(92vw,88vh);height:auto;max-width:none;image-rendering:pixelated}
 
 /* gallery */
 .gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px;margin-top:26px}
@@ -240,6 +246,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
       <li><a class="l" href="#fish">Аквариум</a></li>
       <li><a class="l" href="#body">Ағза</a></li>
       <li><a class="l" href="#lab">Тәжірибе</a></li>
+      <li><a class="l" href="#qr">QR</a></li>
       <li><a class="l" href="#calc">Калькулятор</a></li>
       <li><a class="l" href="#quiz">Викторина</a></li>
       <li><a class="l" href="#tips">Ұсыныстар</a></li>
@@ -388,15 +395,29 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
     </div>
 
     <div class="result">
-      <div>
-        <h3>Нәтижесі</h3>
-        <p>Сүзгіде ұсақ бөлшектер байқалды. Бірақ олардың микропластик екенін зертханалық құралсыз дәлелдеу мүмкін емес. Сондықтан біз нәтижені «қарапайым бақылау» деп санаймыз.</p>
-      </div>
-      <figure class="qr">
-        <img src="images/qr-natije.png" alt="QR-код: зертхана нәтижелерінің фотолары бар PDF" width="150" height="150">
-        <figcaption><strong>Зертхана нәтижелері</strong>Телефонмен сканерле — PDF ашылады.</figcaption>
-      </figure>
+      <h3>Нәтижесі</h3>
+      <p>Сүзгіде ұсақ бөлшектер байқалды. Бірақ олардың микропластик екенін зертханалық құралсыз дәлелдеу мүмкін емес. Сондықтан біз нәтижені «қарапайым бақылау» деп санаймыз.</p>
     </div>
+  </div>
+</section>
+
+<!-- QR -->
+<section id="qr" class="light">
+  <div class="wrap qrsec">
+    <div>
+      <h2>Зертхана нәтижелері</h2>
+      <p class="lead">Лабораториядағы нәтижелердің фотолары бар PDF-ті ашу үшін QR-кодты телефонмен сканерле.</p>
+      <ol class="qsteps">
+        <li>Телефонның камерасын аш</li>
+        <li>Камераны QR-кодқа бағытта</li>
+        <li>Шыққан сілтемені бас — PDF ашылады</li>
+      </ol>
+      <p style="margin-top:22px"><a class="btn" style="display:inline-block;text-decoration:none" href="https://q.me-qr.com/hlilmcp7" target="_blank" rel="noopener">Телефоннан кіріп отырсаң — PDF-ті осы жерден аш</a></p>
+    </div>
+    <button class="qrbig" id="qrBtn" aria-label="QR-кодты үлкейту">
+      <img id="qrImg" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAfQAAAH0AQAAAADjreInAAADSklEQVR42u2dW26rMBCG/ymRyJvZAdkJWTrZCewAv4EKmT6MbUzaSkenD0msfyQUmvIpkqO5eC6OKP4i/gN/E/LkyZMn/9+8Si4nAMAiImd4acxKSwNglAvGw7NXrh958s/kT9/fWs71bDr8r58vGmUNb9eqOqeHnE7pvk3P9lx/8uRfgt8y312rl3O4m+BFgvfudACA4MOvXD/y5IvkowVYRKSB0zHF71w/8uRLj//36N9NvvHiFADagetHnnyJ+l9p7v3jnW/MBgC+cTqKWYBWuX7kyZej/ypH/1/P4VIvTr24af/vKFw/8uRfN34PWhz01D+8Por+KDMsh686wamq6oA8dx9l4vdHnvzzeMS6WxVqb5XOQXNn1Drhe/VtQKuqPTrqL3nyBej/CqDSFVWqutdJ/12wAZq8uElH/02efCH+X4P2r6gOsXvUfIvihywKYPxOnnwJ+n8HUCUbsEf/UWL83yYL0GqPTnt01H/y5N+ZPwGi22mTagUq3aTSRQDr4K1nq+E5BcbLKECr4+WQw+f6kyf/VP3VDwAwDQY2AWL2PuXwm7wCZ3KTo/9fQwxg0f+MOkQA7pDDb0Pnfcf8H3nyL5W/j9MzdYrd66C5to8fsgi+C1pM/SVP/t39v9wBYDvtXXjWgRNr9k5946VVi+C5fuTJl8OLfkqti9S6YhMJkzdnLNn0vAv9NwNGueDG+Tvy5AuJ/++QQ/Uun513qY6HoP8I3Tu2C2D8T558Cft/AKmHLxeX9L899OEyf0ee/Gv032+hC3/7scfepuhMxou93q45D4Tc/6la0+k751jFswm8R+l6rj958s/nVfYhnC2cnLOI0zmcn2F7eJNLevLG8+/Iky8if7fH76qazs5x2c7dZdX3IezdVXuuH3nyb75/vx/+rsLkTey6j5fpf7zYf0+ePIrJ3+dTOHECz6zAlM3f7v6f/XfkyaOg+p35/n3+bp++NxswZMzehUv9J0/+ifwv5+csErvv7fSrx9NzbtffP78+TOGbDZiy/t02twX8/siTfzH/ncfuuew7957nZ5AnX+T+XTMLkOt+PkFvwvidPPn31/9cqsPZGXn/Xdy7D2i1B5i/I0/+3Xnh7w+TJ0/+SfwXQxTZdgRDu8gAAAAASUVORK5CYII=" alt="QR-код: зертхана нәтижелерінің фотолары бар PDF" width="280" height="280">
+      <span>Үлкейту үшін бас</span>
+    </button>
   </div>
 </section>
 
@@ -716,8 +737,9 @@ $$('.flip').forEach(b=>b.onclick=()=>b.classList.toggle('on'));
     f.onclick=()=>{if(f.classList.contains('empty'))return;$('img',lb).src=p.src;lb.classList.add('on')};
     g.append(f);
   });
-  lb.onclick=()=>lb.classList.remove('on');
-  addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('on')});
+  lb.onclick=()=>lb.classList.remove('on','qrmode');
+  $('#qrBtn').onclick=()=>{$('img',lb).src=$('#qrImg').src;lb.classList.add('on','qrmode')};
+  addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('on','qrmode')});
   const v=$('#vidBox video');v.addEventListener('error',()=>$('#vidBox').classList.add('empty'),true);
   $('source',v).addEventListener('error',()=>$('#vidBox').classList.add('empty'));
 })();
