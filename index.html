@@ -732,7 +732,7 @@ $$('.flip').forEach(b=>b.onclick=()=>b.classList.toggle('on'));
   // chart
   const bars=$('#bars'),labs=$('#barLabels'),max=Math.max(...S.map(s=>s.count));
   S.forEach(s=>{
-    bars.insertAdjacentHTML('beforeend',`<div class="bar"><i data-h="${Math.round(s.count/max*68)}"></i></div>`);
+    bars.insertAdjacentHTML('beforeend',`<div class="bar"><i data-h="${Math.round(s.count/max*52)}"></i></div>`);
     labs.insertAdjacentHTML('beforeend',`<span>${s.name}</span>`);
   });
   whenVisible(bars,v=>{if(v)$$('i',bars).forEach(i=>i.style.height=i.dataset.h+'%')});
